@@ -7,7 +7,7 @@ Algoritma ve Programlama dersi grup ödevi (Proje Ödevi 2). Tek çekirdekli bir
 
 - Alperen Ceylan
 - Doğukan Nizam
-- (Üçüncü üyenin adı)
+
 
 ## Özellikler
 
