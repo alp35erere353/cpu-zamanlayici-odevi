@@ -80,7 +80,7 @@ void fcfs_calistir(int surec_no[], int gelis[], int cpu[], int n, int bitis[], i
     int saat = 0;
     int baslangic, gercek_indeks;
 
-    // 1. Orijinal dizileri korumak icin lokal kopya diziler olusturuyoruz
+    // 1. Orijinal dizileri korumak icin lokal kopya diziler olusturuyoruz.
     int k_no[MAX], k_gelis[MAX], k_cpu[MAX];
     for (i = 0; i < n; i++) {
         k_no[i] = surec_no[i];
@@ -88,10 +88,10 @@ void fcfs_calistir(int surec_no[], int gelis[], int cpu[], int n, int bitis[], i
         k_cpu[i] = cpu[i];
     }
 
-    // 2. Gelis zamanina gore kucukten buyuge sirala (Bubble Sort)
+    // 2. Gelis zamanina gore kucukten buyuge siraliyoruz. (Bubble Sort)
     for (i = 0; i < n - 1; i++) {
         for (j = 0; j < n - i - 1; j++) {
-            // Gelis zamani buyukse VEYA gelis zamanlari esit ama surec numarasi buyukse yer degistir
+            // Gelis zamani buyukse VEYA gelis zamanlari esit ama surec numarasi buyukse yer degistiriyoruz.
             if (k_gelis[j] > k_gelis[j + 1] || (k_gelis[j] == k_gelis[j + 1] && k_no[j] > k_no[j + 1])) {
                 
                 // Paralel dizilerde veri tutarliligini korumak icin ucunu birden degistiriyoruz:
@@ -110,21 +110,21 @@ void fcfs_calistir(int surec_no[], int gelis[], int cpu[], int n, int bitis[], i
         }
     }
 
-    // 3. Siradaki surecleri tek tek ve kesintisiz calistir
+    // 3. Siradaki surecleri tek tek ve kesintisiz calistirir.
     for (i = 0; i < n; i++) {
         // Eger siradaki surec henuz gelmediyse islemci bosta bekler
         if (saat < k_gelis[i]) {
-            gantt_ekle(0, saat, k_gelis[i], 0, baglam); // [BOS ...] blogu ekle
+            gantt_ekle(0, saat, k_gelis[i], 0, baglam); // [BOS ...] blogu ekler.
             saat = k_gelis[i];
         }
 
         baslangic = saat;
-        saat += k_cpu[i]; // Surec kesintisiz sonuna kadar calisir
+        saat += k_cpu[i]; // Surec kesintisiz sonuna kadar calisir.
 
-        // Gantt semasina surec blogunu ekle
+        // Gantt semasina surec blogunu ekler.
         gantt_ekle(k_no[i], baslangic, saat, 0, baglam);
 
-        // Sonuclari P1, P2, P3... sirasini bozmamak icin gercek indeksine kaydet
+        // Sonuclari P1, P2, P3... sirasini bozmamak icin gercek indeksine kaydeder.
         gercek_indeks = k_no[i] - 1;
         bitis[gercek_indeks] = saat;
         donus[gercek_indeks] = bitis[gercek_indeks] - k_gelis[i];
@@ -143,16 +143,16 @@ void sjf_calistir(int surec_no[], int gelis[], int cpu[], int n, int bitis[], in
     int biten_sayisi = 0;
     int tamamlanan[MAX];
 
-    // Baslangicta hicbir surec tamamlanmadi (0: bitmedi, 1: bitti)
+    // Baslangicta hicbir surec tamamlanmadi. (0: bitmedi, 1: bitti)
     for (i = 0; i < n; i++) {
         tamamlanan[i] = 0;
     }
 
-    // Tum surecler bitene kadar dongu devam eder
+    // Tum surecler bitene kadar dongu devam eder.
     while (biten_sayisi < n) {
         secilen = -1;
 
-        // O anki saate kadar gelmis ve bitmemis surecler arasindan en kisasini ara
+        // O anki saate kadar gelmis ve bitmemis surecler arasindan en kisasini arar.
         for (i = 0; i < n; i++) {
             if (tamamlanan[i] == 0 && gelis[i] <= saat) {
                 if (secilen == -1) {
@@ -170,7 +170,7 @@ void sjf_calistir(int surec_no[], int gelis[], int cpu[], int n, int bitis[], in
             }
         }
 
-        // Eger o an kapida bekleyen hicbir surec yoksa islemci bosta kalir
+        // Eger o an kapida bekleyen hicbir surec yoksa islemci bosta kalir.
         if (secilen == -1) {
             en_erken = -1;
             for (i = 0; i < n; i++) {
@@ -180,16 +180,16 @@ void sjf_calistir(int surec_no[], int gelis[], int cpu[], int n, int bitis[], in
                     }
                 }
             }
-            gantt_ekle(0, saat, en_erken, 0, baglam); // [BOS ...] blogu ekle
+            gantt_ekle(0, saat, en_erken, 0, baglam); // [BOS ...] blogu ekle.
             saat = en_erken;
         } else {
-            // Secilen sureci kesintisiz sonuna kadar calistir
+            // Secilen sureci kesintisiz sonuna kadar calistirir.
             baslangic = saat;
             saat += cpu[secilen];
 
             gantt_ekle(surec_no[secilen], baslangic, saat, 0, baglam);
 
-            // Sonuclari kaydet ve sureci tamamlandi olarak isaretle
+            // Sonuclari kaydet ve sureci tamamlandi olarak isaretler.
             bitis[secilen] = saat;
             donus[secilen] = bitis[secilen] - gelis[secilen];
             bekleme[secilen] = donus[secilen] - cpu[secilen];
@@ -295,24 +295,24 @@ int main() {
     scanf("%d", &quantum);
 
     printf("\n--- FCFS ---\n");
-    gantt_ekle(0, 0, 0, 1, &baglam_fcfs); // Gantt ve baglam sayacini sifirla
+    gantt_ekle(0, 0, 0, 1, &baglam_fcfs); // Gantt ve baglam sayacini sifirlar.
     fcfs_calistir(surec_no, gelis, cpu, n, bitis, donus, bekleme, &baglam_fcfs);
     ortalamalar(bekleme, donus, n, &ort_bek_fcfs, &ort_don_fcfs);
     sonuc_yazdir(surec_no, gelis, cpu, bitis, donus, bekleme, n, ort_bek_fcfs, ort_don_fcfs, baglam_fcfs);
     
     printf("\n--- SJF ---\n");
-    gantt_ekle(0, 0, 0, 1, &baglam_sjf); // Gantt ve baglam sayacini sifirla
+    gantt_ekle(0, 0, 0, 1, &baglam_sjf); // Gantt ve baglam sayacini sifirlar.
     sjf_calistir(surec_no, gelis, cpu, n, bitis, donus, bekleme, &baglam_sjf);
     ortalamalar(bekleme, donus, n, &ort_bek_sjf, &ort_don_sjf);
     sonuc_yazdir(surec_no, gelis, cpu, bitis, donus, bekleme, n, ort_bek_sjf, ort_don_sjf, baglam_sjf);
     
     printf("\n--- ROUND ROBIN ---\n");
-    gantt_ekle(0, 0, 0, 1, &baglam_rr); // Gantt ve baglam sayacini sifirla
+    gantt_ekle(0, 0, 0, 1, &baglam_rr); // Gantt ve baglam sayacini sifirlar.
     rr_calistir(surec_no, gelis, cpu, n, quantum, bitis, donus, bekleme, &baglam_rr);
     ortalamalar(bekleme, donus, n, &ort_bek_rr, &ort_don_rr);
     sonuc_yazdir(surec_no, gelis, cpu, bitis, donus, bekleme, n, ort_bek_rr, ort_don_rr, baglam_rr);
 
-    // Uc algoritmanin karsilastirilmasi (Esitlikte oncelik: FCFS -> SJF -> RR)
+    // Uc algoritmanin karsilastirilmasi. (Esitlikte oncelik: FCFS -> SJF -> RR)
     printf("\n=== KARSILASTIRMA ===\n");
     printf("Ortalama Bekleme -> FCFS: %.2f | SJF: %.2f | Round Robin: %.2f\n",
            ort_bek_fcfs, ort_bek_sjf, ort_bek_rr);
